@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tujuan Setelah Lulus - SMK Ristek Kikin</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #a0e9ff, #ffb3c6);
+      text-align: center;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(45deg, #00b4d8, #ff70a6);
+      color: white;
+      padding: 15px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+    header a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      display: none;
+      padding: 80px 20px 60px;
+      min-height: 100vh;
+    }
+    .active { display: block; }
+
+    /* --- HOME PAGE --- */
+    .home-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .home-hero img {
+      max-width: 280px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      margin-top: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    .home-hero h2 {
+      color: #003049;
+      font-size: 28px;
+      margin-top: 20px;
+    }
+    .home-hero h3 {
+      color: #ff006e;
+      margin-top: 10px;
+      font-size: 20px;
+    }
+    .home-hero p {
+      max-width: 500px;
+      margin: 15px auto;
+      font-size: 16px;
+      color: #333;
+    }
+
+    /* --- TUJUAN --- */
+    .tujuan-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      margin: 10px auto;
+      padding: 15px;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    .tujuan-box:hover { transform: scale(1.02); }
+    .tujuan-box img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .tujuan-text {
+      flex: 1;
+      margin: 0 15px;
+      text-align: left;
+    }
+    .tujuan-btn a, .tujuan-btn button {
+      display: inline-block;
+      margin: 4px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: none;
+      background: #00b4d8;
+      color: white;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .tujuan-btn button:hover, .tujuan-btn a:hover { background: #ff70a6; }
+
+    form {
+      background: white;
+      max-width: 600px;
+      margin: 10px auto;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button[type="submit"] {
+      background: #06d6a0;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+    #countdown { font-size: 22px; font-weight: bold; margin-top: 20px; }
+    .login-container {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+#loginBtn, #logoutBtn {
+  background: #ff8c00;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+#loginBtn:hover, #logoutBtn:hover {
+  background: #ffb84d;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#hal1">Home</a>
+    <a href="#hal2">Tujuan</a>
+    <a href="#hal3">Waktu</a>
+    <div class="login-container">
+  <button id="loginBtn">Login</button>
+  <span id="userWelcome" style="display:none;"><b id="usernameDisplay"></b>!</span>
+  <button id="logoutBtn" style="display:none;">Logout</button>
+</div>
+  </header>
+
+  <!-- Halaman 1: HOME -->
+  <section id="hal1" class="container active">
+    <div class="home-hero">
+      <h2>🎓 Selamat Datang di Website Tujuan Setelah Lulus SMK 🎓</h2>
+      <h3>SMK Ristek Kikin</h3>
+      <p>Tempat di mana kamu dan teman-temanmu bisa menuliskan cita-cita, tujuan, dan impian setelah lulus SMK! 🌈</p>
+    </div>
+  </section>
+
+  <!-- Halaman 2: TUJUAN -->
+  <section id="hal2" class="container">
+    <h2>🎯 Daftar Tujuan Teman-Teman</h2>
+    
+    <form id="addForm">
+      <input type="text" id="nama" placeholder="Nama" required><br>
+      <input type="text" id="tujuan" placeholder="Tujuan Setelah Lulus" required><br>
+      <input type="text" id="foto" placeholder="Nama File Foto (contoh: teman.jpg)" required><br>
+      <input type="text" id="ig" placeholder="Link Instagram" required><br>
+      <input type="text" id="wa" placeholder="Nomor WhatsApp (contoh: 6281234567890)" required><br>
+      <button type="submit">➕ Tambah Tujuan</button>
+    </form>
+
+    <div id="listTujuan"></div>
+  </section>
+
+  <!-- Halaman 3: WAKTU -->
+  <section id="hal3" class="container">
+    <h2>⏰ Waktu Mundur Menuju 15 Mei 2026</h2>
+    <div id="countdown"></div>
+  </section>
+  <!-- Modal Login -->
+<div id="loginModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+  <div style="background:white; padding:20px; border-radius:10px; width:300px; text-align:center;">
+    <h3>Login</h3>
+    <input type="text" id="usernameInput" placeholder="Username" style="width:90%; padding:8px; margin:5px;"><br>
+    <input type="password" id="passwordInput" placeholder="Password" style="width:90%; padding:8px; margin:5px;"><br>
+    <button id="submitLogin" style="margin-top:10px; background:#333; color:white; padding:6px 12px; border:none; border-radius:6px;">Masuk</button>
+  </div>
+</div>
+
+
+  <footer>
+    © 2025 | SMK Ristek Kikin | Christian Fabio
+  </footer>
+
+  <script>
+    // LOGIN SYSTEM
+const loginBtn = document.getElementById("loginBtn");
+const logoutBtn = document.getElementById("logoutBtn");
+const userWelcome = document.getElementById("userWelcome");
+const usernameDisplay = document.getElementById("usernameDisplay");
+const loginModal = document.getElementById("loginModal");
+const submitLogin = document.getElementById("submitLogin");
+
+loginBtn.onclick = () => { loginModal.style.display = "flex"; };
+
+submitLogin.onclick = () => {
+  const username = document.getElementById("usernameInput").value;
+  const password = document.getElementById("passwordInput").value;
+  if (username === "admin" && password === "12345") {
+    localStorage.setItem("loggedUser", username);
+    updateLoginState();
+    loginModal.style.display = "none";
+  } else {
+    alert("Username atau password salah!");
+  }
+};
+
+logoutBtn.onclick = () => {
+  localStorage.removeItem("loggedUser");
+  updateLoginState();
+};
+
+function updateLoginState() {
+  const user = localStorage.getItem("loggedUser");
+  if (user) {
+    loginBtn.style.display = "none";
+    logoutBtn.style.display = "inline-block";
+    userWelcome.style.display = "inline-block";
+    usernameDisplay.textContent = user;
+  } else {
+    loginBtn.style.display = "inline-block";
+    logoutBtn.style.display = "none";
+    userWelcome.style.display = "none";
+  }
+}
+
+window.onload = updateLoginState;
+
+    // Hitung mundur
+    const targetDate = new Date("May 15, 2026 00:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+      const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distance % (1000 * 60)) / 1000);
+      document.getElementById("countdown").innerHTML = 
+        `${d} hari : ${h} jam : ${m} menit : ${s} detik`;
+    }, 1000);
+
+    // Navigasi antar halaman
+    function showSlideByHash() {
+      const hash = window.location.hash || "#hal1";
+      document.querySelectorAll(".container").forEach(s => s.classList.remove("active"));
+      const target = document.querySelector(hash);
+      if (target) target.classList.add("active");
+    }
+    window.addEventListener("load", showSlideByHash);
+    window.addEventListener("hashchange", showSlideByHash);
+
+    // Data disimpan di localStorage
+    let data = JSON.parse(localStorage.getItem("tujuanData")) || [];
+
+    const listTujuan = document.getElementById("listTujuan");
+    const form = document.getElementById("addForm");
+
+    function simpanData() {
+      localStorage.setItem("tujuanData", JSON.stringify(data));
+      render();
+    }
+
+    function hapusData(i) {
+      if (confirm("Yakin ingin menghapus tujuan ini?")) {
+        data.splice(i, 1);
+        simpanData();
+      }
+    }
+
+    function editData(i) {
+      const item = data[i];
+      const nama = prompt("Edit nama:", item.nama);
+      const tujuan = prompt("Edit tujuan:", item.tujuan);
+      if (nama && tujuan) {
+        item.nama = nama;
+        item.tujuan = tujuan;
+        simpanData();
+      }
+    }
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value;
+      const tujuan = document.getElementById("tujuan").value;
+      const foto = document.getElementById("foto").value;
+      const ig = document.getElementById("ig").value;
+      const wa = document.getElementById("wa").value;
+      data.push({ nama, tujuan, foto, ig, wa });
+      simpanData();
+      form.reset();
+    });
+
+    function render() {
+      listTujuan.innerHTML = "";
+      data.forEach((item, i) => {
+        listTujuan.innerHTML += `
+          <div class="tujuan-box">
+            <img src="${item.foto}" alt="${item.nama}">
+            <div class="tujuan-text">
+              <b>Tujuan:</b> ${item.tujuan}<br>
+              <b>Nama:</b> ${item.nama}
+            </div>
+            <div class="tujuan-btn">
+              <a href="${item.ig}" target="_blank">IG</a>
+              <a href="https://wa.me/${item.wa}?text=Halo%20${item.nama}%2C%20semangat%20ya%20setelah%20lulus%20SMK!" target="_blank">WA</a>
+              <button onclick="editData(${i})">Edit</button>
+              <button onclick="hapusData(${i})">Hapus</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
